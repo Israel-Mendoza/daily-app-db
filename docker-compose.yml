@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    container_name: daily_app_db_container
+    environment:
+      POSTGRES_DB: daily_app_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
